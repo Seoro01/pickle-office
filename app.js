@@ -66,7 +66,7 @@ function shade(hex, dl){
 
 /* ---------- 상태 ---------- */
 let roomCode = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
-if (!/^[A-Z0-9]{4,12}$/.test(roomCode)){
+if (!/^[A-Z0-9-]{4,16}$/.test(roomCode)){
   roomCode = 'PKL-' + Math.random().toString(36).slice(2,6).toUpperCase();
   const u = new URL(location.href); u.searchParams.set('room', roomCode);
   history.replaceState(null, '', u.toString());
