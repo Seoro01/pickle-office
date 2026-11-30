@@ -441,7 +441,7 @@ function selCard(m){
 }
 
 function inviteUrl(){
-  const u = new URL(location.href);
+  const u = new URL(location.origin + location.pathname);
   u.searchParams.set('room', roomCode);
   return u.toString();
 }
