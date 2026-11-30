@@ -226,6 +226,7 @@ function buildActor(m){
   el.dataset.id = m.id;
   el.innerHTML = `
     <div class="p-bubble"></div>
+    <i class="p-shadow"></i>
     <div class="p-body">
       <span class="p-glyph"></span>
       <span class="p-face">
@@ -372,7 +373,7 @@ function renderSide(){
 
   box.innerHTML = `
     ${selHtml}
-    <div class="side-title">비서실 현황 <span class="mini">${ROOMS[sel ? sel.room : 'office'].icon} 지금 ${state.members.length}명</span></div>
+    <div class="side-title">비서실 현황 <span class="mini">지금 ${state.members.length}명</span></div>
     <div class="stat-row">
       <div class="stat"><b>${state.members.length}</b><span>함께하는 피클</span></div>
       <div class="stat"><b>${done}<i style="font-size:9px;font-style:normal;color:var(--ink-3)">/${state.todos.length}</i></b><span>할 일 완료</span></div>
@@ -683,9 +684,7 @@ document.addEventListener('click', e => {
   }
   if (t.closest('[data-open-settings]') || t.closest('#syncPill')){ openSettings(); return; }
   if (t.closest('[data-goto-agenda]')){
-    const box = $('#sideInner');
-    const titles = $$('.side-title', box);
-    const target = titles[2];
+    const target = $$('.side-title').find(el => el.textContent.includes('대화 로그'));
     if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
     return;
   }
