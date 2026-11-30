@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="day">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>피클 합동 비서실 · Pickle Joint Office</title>
+<meta name="description" content="래리와 친구 피클들이 함께 일하는 아기자기한 2D 오피스 대시보드" />
+<meta name="theme-color" content="#f3ece0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%92%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <span class="logo-pickle">🥒</span>
+      </div>
+      <div class="brand-text">
+        <h1>피클 합동 비서실</h1>
+        <p class="sub">래리와 친구 피클들의 작은 사무실</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="roomChip" class="chip" type="button" title="방 코드를 복사합니다">
+        <span class="chip-label">방 코드</span>
+        <b id="roomCode">------</b>
+        <span class="chip-icon">⧉</span>
+      </button>
+      <button id="syncPill" class="pill" type="button" title="합동 동기화 설정">
+        <i class="dot"></i><span id="syncText">이 기기에만 저장</span>
+      </button>
+      <button id="themeBtn" class="icon-btn" type="button" title="낮/밤 전환" aria-label="낮/밤 전환">🌙</button>
+      <button id="settingsBtn" class="icon-btn" type="button" title="설정" aria-label="설정">⚙️</button>
+      <button id="addBtn" class="btn primary" type="button"><span aria-hidden="true">＋</span> 피클 추가</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map" id="map" aria-label="오피스 지도">
+
+      <!-- 1. 메인 오피스 -->
+      <article class="room room--office" data-room="office">
+        <div class="room-head">
+          <span class="room-icon">🪴</span>
+          <span class="room-name">메인 오피스</span>
+          <span class="room-count" data-count="office">0</span>
+        </div>
+        <div class="floor floor--wood">
+          <div class="obj window" aria-hidden="true">
+            <div class="sky"><span class="cloud c1"></span><span class="cloud c2"></span><span class="sun"></span><span class="moon"></span></div>
+            <div class="mullion"></div>
+          </div>
+          <div class="obj desk desk--left" aria-hidden="true">
+            <div class="monitor"><div class="screen"><span class="line w1"></span><span class="line w2"></span><span class="line w3"></span></div><div class="stand"></div></div>
+            <div class="mug"></div>
+            <div class="papers"></div>
+            <div class="desk-top"></div>
+            <div class="desk-legs"></div>
+          </div>
+          <div class="obj plant plant--office" aria-hidden="true">
+            <span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span>
+            <span class="pot"></span>
+          </div>
+          <div class="obj shelf" aria-hidden="true">
+            <span class="book b1"></span><span class="book b2"></span><span class="book b3"></span><span class="book b4"></span>
+            <span class="box"></span>
+          </div>
+          <div class="rug rug--office" aria-hidden="true"></div>
+          <div class="actors" data-actors="office"></div>
+        </div>
+      </article>
+
+      <!-- 2. 회의실 -->
+      <article class="room room--meeting" data-room="meeting">
+        <div class="room-head">
+          <span class="room-icon">💬</span>
+          <span class="room-name">회의실</span>
+          <span class="room-count" data-count="meeting">0</span>
+        </div>
+        <div class="floor floor--carpet">
+          <div class="obj whiteboard" aria-hidden="true">
+            <div class="wb-line wl1"></div><div class="wb-line wl2"></div><div class="wb-line wl3"></div>
+            <div class="wb-chart"><span style="height:34%"></span><span style="height:62%"></span><span style="height:46%"></span></div>
+          </div>
+          <div class="obj mtable" aria-hidden="true">
+            <span class="chair c-t"></span><span class="chair c-b"></span><span class="chair c-l"></span><span class="chair c-r"></span>
+            <span class="mtable-top"></span>
+            <span class="tt-cup"></span><span class="tt-note"></span><span class="tt-cup2"></span>
+          </div>
+          <div class="obj plant plant--small" aria-hidden="true"><span class="leaf l1"></span><span class="leaf l2"></span><span class="pot"></span></div>
+
+          <div class="actors" data-actors="meeting"></div>
+
+          <div class="board-card board-card--meeting" data-card="meeting">
+            <div class="bc-head">
+              <span class="bc-title">진행 중인 안건</span>
+              <button class="bc-act" type="button" data-goto-agenda title="대화 로그 전체 보기">전체 ↗</button>
+            </div>
+            <ul class="agenda-list" data-agenda-list></ul>
+            <form class="bc-form" data-agenda-form>
+              <input type="text" maxlength="60" placeholder="안건 추가…" aria-label="새 안건" />
+              <button type="submit" aria-label="안건 추가">＋</button>
+            </form>
+            <div class="bc-log" data-log-mini></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 작업실 -->
+      <article class="room room--work" data-room="work">
+        <div class="room-head">
+          <span class="room-icon">🗂️</span>
+          <span class="room-name">작업실</span>
+          <span class="room-count" data-count="work">0</span>
+        </div>
+        <div class="floor floor--cool">
+          <div class="obj wallboard" aria-hidden="true">
+            <span class="wb-card wc1"></span><span class="wb-card wc2"></span><span class="wb-card wc3"></span>
+            <span class="wb-pin p1"></span><span class="wb-pin p2"></span><span class="wb-pin p3"></span>
+          </div>
+          <div class="obj desk desk--right" aria-hidden="true">
+            <div class="monitor monitor--tall"><div class="screen"><span class="line w1"></span><span class="line w2"></span><span class="bar"></span></div><div class="stand"></div></div>
+            <div class="desk-top"></div>
+            <div class="desk-legs"></div>
+            <div class="printer"></div>
+          </div>
+          <div class="obj lamp" aria-hidden="true"><span class="lamp-head"></span><span class="lamp-arm"></span><span class="lamp-base"></span></div>
+
+          <div class="actors" data-actors="work"></div>
+
+          <div class="board-card board-card--todo" data-card="todo">
+            <div class="bc-head">
+              <span class="bc-title">공유 할 일</span>
+              <span class="bc-progress" data-todo-progress>0 / 0</span>
+            </div>
+            <div class="bc-bar"><span data-todo-bar></span></div>
+            <ul class="todo-list" data-todo-list></ul>
+            <form class="bc-form" data-todo-form>
+              <input type="text" maxlength="60" placeholder="할 일 추가…" aria-label="새 할 일" />
+              <button type="submit" aria-label="할 일 추가">＋</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 라운지 -->
+      <article class="room room--lounge" data-room="lounge">
+        <div class="room-head">
+          <span class="room-icon">☕</span>
+          <span class="room-name">라운지</span>
+          <span class="room-count" data-count="lounge">0</span>
+        </div>
+        <div class="floor floor--warm">
+          <div class="obj rug rug--lounge" aria-hidden="true"></div>
+          <div class="obj sofa" aria-hidden="true">
+            <span class="sofa-back"></span>
+            <span class="sofa-seat"></span>
+            <span class="sofa-cushion s1"></span><span class="sofa-cushion s2"></span>
+            <span class="sofa-arm a1"></span><span class="sofa-arm a2"></span>
+          </div>
+          <div class="obj coffee" aria-hidden="true">
+            <span class="coffee-body"><span class="coffee-led"></span></span>
+            <span class="coffee-tray"></span>
+            <span class="coffee-cup"></span>
+          </div>
+          <div class="obj plant plant--lounge" aria-hidden="true">
+            <span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span><span class="leaf l4"></span>
+            <span class="pot"></span>
+          </div>
+          <div class="obj side-table" aria-hidden="true"></div>
+          <div class="actors" data-actors="lounge"></div>
+        </div>
+      </article>
+
+    </section>
+
+    <aside class="side">
+      <div class="side-inner" id="sideInner"></div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>피클 합동 비서실</span>
+    <span class="sep">·</span>
+    <span>방 코드 <b id="roomCodeFoot">------</b></span>
+    <span class="sep">·</span>
+    <span>같은 방 코드를 공유하면 같은 사무실이 됩니다</span>
+  </footer>
+</div>
+
+<!-- 피클 추가/편집 모달 -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">새 피클 맞이하기</h2>
+      <button class="icon-btn ghost" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <form id="pickleForm" class="modal-body">
+      <input type="hidden" name="id" />
+      <div class="field">
+        <label for="fName">이름</label>
+        <input id="fName" name="name" type="text" maxlength="12" placeholder="예: 래리" required autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="fOwner">담당자</label>
+        <input id="fOwner" name="owner" type="text" maxlength="16" placeholder="예: 이윤배" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>자음</label>
+        <div class="letter-grid" id="letterGrid"></div>
+        <input type="hidden" name="letter" value="ㄹ" />
+      </div>
+      <div class="field">
+        <label>색깔</label>
+        <div class="color-grid" id="colorGrid"></div>
+        <input type="hidden" name="color" value="#7BC96F" />
+      </div>
+      <div class="field">
+        <label>지금 하는 일</label>
+        <div class="status-grid" id="statusGrid"></div>
+        <input type="hidden" name="status" value="업무 중" />
+      </div>
+      <div class="field">
+        <label for="fMsg">한 줄 메시지</label>
+        <input id="fMsg" name="msg" type="text" maxlength="40" placeholder="예: 오늘 브리핑 준비 중이에요!" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>처음 있을 방</label>
+        <select id="fRoom" name="room">
+          <option value="office">메인 오피스</option>
+          <option value="meeting">회의실</option>
+          <option value="work">작업실</option>
+          <option value="lounge">라운지</option>
+        </select>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" data-close>취소</button>
+        <button type="submit" class="btn primary" id="savePickle">들이기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 설정 모달 -->
+<div class="modal" id="settingsModal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 id="settingsTitle">합동 모드 설정</h2>
+      <button class="icon-btn ghost" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="hint">
+        지금은 <b>이 브라우저에만</b> 저장되고 있어요. 같은 방 코드를 쓰는 사람과 진짜로 실시간 공유하려면
+        무료 Firebase Realtime Database 하나만 연결하면 됩니다. (약 3분)
+      </p>
+
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><b>Firebase 콘솔</b>에서 새 프로젝트를 만들고 <b>Realtime Database</b>를 시작하세요.<br /><a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com →</a></div></li>
+        <li><span class="step-n">2</span><div>데이터베이스 <b>규칙(Rules)</b>을 아래처럼 바꿔 누구나 방 코드로 접속할 수 있게 하세요.
+          <pre>{"rules":{".read":true,".write":true}}</pre></div></li>
+        <li><span class="step-n">3</span><div><b>데이터베이스 URL</b>(<code>https://…-default-rtdb.firebaseio.com</code>)을 복사해 아래에 붙여넣으세요.</div></li>
+      </ol>
+
+      <div class="field">
+        <label for="fbUrl">Realtime Database URL</label>
+        <input id="fbUrl" type="text" placeholder="https://my-office-default-rtdb.firebaseio.com" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="sync-state" id="syncState"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" id="fbDisconnect">연결 해제</button>
+        <button type="button" class="btn primary" id="fbConnect">연결하고 실시간 시작</button>
+      </div>
+      <div class="room-invite">
+        <div class="ri-label">초대 링크</div>
+        <div class="ri-row"><input id="inviteLink" type="text" readonly /><button class="btn tiny" type="button" id="copyInvite">복사</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
