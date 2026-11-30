@@ -424,8 +424,8 @@ a{color:var(--accent-ink)}
 
 /* 러그 */
 .rug{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) rotate(-2deg);border-radius:16px;z-index:0}
-.rug--office{width:58%;height:42%;background:linear-gradient(135deg, rgba(216,172,132,.30), rgba(216,172,132,.15));border:1.5px solid rgba(176,136,96,.26);box-shadow:inset 0 0 0 5px rgba(255,255,255,.16)}
-.rug--lounge{width:52%;height:46%;top:62%;background:linear-gradient(135deg, rgba(226,150,120,.26), rgba(226,150,120,.13));border:1.5px solid rgba(200,130,100,.22);box-shadow:inset 0 0 0 5px rgba(255,255,255,.14)}
+.rug--office{width:52%;height:34%;top:64%;background:linear-gradient(135deg, rgba(216,172,132,.30), rgba(216,172,132,.15));border:1.5px solid rgba(176,136,96,.24);box-shadow:inset 0 0 0 4px rgba(255,255,255,.14)}
+.rug--lounge{width:46%;height:38%;top:70%;background:linear-gradient(135deg, rgba(226,150,120,.26), rgba(226,150,120,.13));border:1.5px solid rgba(200,130,100,.22);box-shadow:inset 0 0 0 4px rgba(255,255,255,.13)}
 
 /* 화이트보드 */
 .whiteboard{
