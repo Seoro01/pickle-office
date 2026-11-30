@@ -509,26 +509,27 @@ function buildPickers(){
 
   lg.addEventListener('click', e => {
     const b = e.target.closest('[data-letter]'); if (!b) return;
-    $('#pickleForm').letter.value = b.dataset.letter;
+    $('#pickleForm').elements.letter.value = b.dataset.letter;
     $$('#letterGrid button').forEach(x => x.classList.toggle('on', x === b));
   });
   cg.addEventListener('click', e => {
     const b = e.target.closest('[data-color]'); if (!b) return;
-    $('#pickleForm').color.value = b.dataset.color;
+    $('#pickleForm').elements.color.value = b.dataset.color;
     $$('#colorGrid button').forEach(x => x.classList.toggle('on', x === b));
   });
   sg.addEventListener('click', e => {
     const b = e.target.closest('[data-statusval]'); if (!b) return;
-    $('#pickleForm').status.value = b.dataset.statusval;
+    $('#pickleForm').elements.status.value = b.dataset.statusval;
     $$('#statusGrid button').forEach(x => x.classList.toggle('on', x === b));
   });
 }
 
 function paintPickerSelection(){
   const f = $('#pickleForm');
-  $$('#letterGrid button').forEach(b => b.classList.toggle('on', b.dataset.letter === f.letter.value));
-  $$('#colorGrid button').forEach(b => b.classList.toggle('on', b.dataset.color === f.color.value));
-  $$('#statusGrid button').forEach(b => b.classList.toggle('on', b.dataset.statusval === f.status.value));
+  const el = f.elements;
+  $$('#letterGrid button').forEach(b => b.classList.toggle('on', b.dataset.letter === el.letter.value));
+  $$('#colorGrid button').forEach(b => b.classList.toggle('on', b.dataset.color === el.color.value));
+  $$('#statusGrid button').forEach(b => b.classList.toggle('on', b.dataset.statusval === el.status.value));
 }
 
 function openModal(m = null){
@@ -536,18 +537,19 @@ function openModal(m = null){
   editingId = m ? m.id : null;
   $('#modalTitle').textContent = m ? '피클 편집' : '새 피클 맞이하기';
   $('#savePickle').textContent = m ? '저장' : '들이기';
-  f.id.value = m ? m.id : '';
-  f.name.value  = m ? m.name : '';
-  f.owner.value = m ? m.owner : '';
-  f.msg.value   = m ? m.msg : '';
-  f.letter.value = m ? m.letter : LETTERS[3];
-  f.color.value  = m ? m.color : COLORS[Math.floor(Math.random() * COLORS.length)];
-  f.status.value = m ? m.status : '업무 중';
-  f.room.value   = m ? m.room : 'office';
+  const el = f.elements;
+  el.id.value = m ? m.id : '';
+  el.name.value  = m ? m.name : '';
+  el.owner.value = m ? m.owner : '';
+  el.msg.value   = m ? m.msg : '';
+  el.letter.value = m ? m.letter : LETTERS[3];
+  el.color.value  = m ? m.color : COLORS[Math.floor(Math.random() * COLORS.length)];
+  el.status.value = m ? m.status : '업무 중';
+  el.room.value   = m ? m.room : 'office';
   paintPickerSelection();
   modal.classList.add('on');
   modal.setAttribute('aria-hidden', 'false');
-  setTimeout(() => f.name.focus(), 220);
+  setTimeout(() => f.elements.name.focus(), 220);
 }
 function closeModal(){
   modal.classList.remove('on');
@@ -557,29 +559,31 @@ function closeModal(){
 $('#pickleForm').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
-  const name = f.name.value.trim();
+  const F = f.elements;
+  const name = F.name.value.trim();
   if (!name) return;
   if (editingId){
     const m = state.members.find(x => x.id === editingId);
     if (m){
+      const oldMsg = m.msg;
       Object.assign(m, {
-        name, owner:f.owner.value.trim(), letter:f.letter.value, color:f.color.value,
-        status:f.status.value, msg:f.msg.value.trim(),
-        msgAt: f.msg.value.trim() !== m.msg ? now() : m.msgAt
+        name, owner:F.owner.value.trim(), letter:F.letter.value, color:F.color.value,
+        status:F.status.value, msg:F.msg.value.trim(),
+        msgAt: F.msg.value.trim() !== oldMsg ? now() : m.msgAt
       });
       const el = nodes.get(m.id); if (el) el.dataset.moved = '1';
-      if (m.room !== f.room.value){
-        const slot = pickSlot(f.room.value, m.id);
-        m.room = f.room.value; m.x = slot[0]; m.y = slot[1];
+      if (m.room !== F.room.value){
+        const slot = pickSlot(F.room.value, m.id);
+        m.room = F.room.value; m.x = slot[0]; m.y = slot[1];
       }
     }
     toast('피클 정보를 고쳤어요');
   } else {
-    const slot = pickSlot(f.room.value, null);
+    const slot = pickSlot(F.room.value, null);
     const m = {
-      id:uid(), name, owner:f.owner.value.trim(), letter:f.letter.value, color:f.color.value,
-      status:f.status.value, msg:f.msg.value.trim(), msgAt: f.msg.value.trim() ? now() : 0,
-      room:f.room.value, x:slot[0], y:slot[1]
+      id:uid(), name, owner:F.owner.value.trim(), letter:F.letter.value, color:F.color.value,
+      status:F.status.value, msg:F.msg.value.trim(), msgAt: F.msg.value.trim() ? now() : 0,
+      room:F.room.value, x:slot[0], y:slot[1]
     };
     state.members.push(m);
     nodes.set(m.id, null);
@@ -689,9 +693,9 @@ document.addEventListener('click', e => {
     return;
   }
   if (t.closest('[data-close]')){ closeModal(); closeSettings(); return; }
-  if (t.id === 'addBtn'){ openModal(); return; }
-  if (t.id === 'themeBtn'){ toggleTheme(); return; }
-  if (t.id === 'settingsBtn'){ openSettings(); return; }
+  if (t.closest('#addBtn')){ openModal(); return; }
+  if (t.closest('#themeBtn')){ toggleTheme(); return; }
+  if (t.closest('#settingsBtn')){ openSettings(); return; }
 
   // 방 클릭 → 선택된 피클 이동
   const room = t.closest('.room');
